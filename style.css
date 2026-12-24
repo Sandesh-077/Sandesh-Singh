@@ -1,0 +1,65 @@
+:root {
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-paper: "STIX Two Text", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #ffffff;
+  color: #111318;
+  margin: 0;
+  font-family: var(--font-body);
+}
+
+.navbar {
+  border-bottom: 2px solid #111318;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+  font-size: 16px;
+  margin: 0.5% 5%;
+  padding-top: 10px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #111318;
+}
+
+.navbar .nav-logo {
+  font-family: var(--font-heading);
+  font-weight: 900;
+}
+
+.navbar ul {
+  list-style: none;
+  gap: 50px;
+  display: flex;
+}
+
+.navbar li {
+  position: relative;
+  padding: 2px 0px;
+}
+
+.navbar li::after {
+  content: "";
+  position: absolute;
+  background-color: #111318;
+  height: 2px;
+  width: 100%;
+  left: 0;
+  bottom: 0;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease-out;
+}
+
+.navbar li:hover::after {
+  transform: scaleX(1);
+}
