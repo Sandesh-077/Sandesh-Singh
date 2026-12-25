@@ -64,49 +64,135 @@ body {
   transform: scaleX(1);
 }
 
-.landing{
-    margin: 0 5%;
-    display: flex;
-    height: 90vh;
+.landing {
+  margin: 0 5%;
+  display: flex;
+  height: 90vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.name {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  max-width: 340px;
+}
+
+.name h1 {
+  font-family: var(--font-heading);
+  font-size: 72px;
+}
+
+.name p {
+  margin-top: -3%;
+  font-size: 14px;
+}
+
+.name button {
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: none;
+  background-color: #111318;
+  color: #ffffff;
+  border: none;
+  border-radius: 32px;
+  margin-top: -10px;
+  cursor: pointer;
+}
+
+.photo{
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(440px, 34vw);
+  height: 80vh;
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+  background: #E4E7EC;
+}
+
+.photo img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%);
+  height: 90%;
+  mix-blend-mode: multiply;
+}
+
+.wall {
+  position: absolute;
+  right: 0;
+  max-width: 25%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.wall h2 {
+  padding: 5px 0px;
+  font-family: var(--font-heading);
+  font-size: 24px;
+}
+
+.wall p {
+  font-size: 18px;
+}
+
+.wall hr {
+  border: 1px solid #111318;
+}
+
+
+
+@media (max-width: 800px) {
+  .navbar ul{
+    gap: 20px;
+    padding: 0;
+  }
+  .landing{
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+  }
+
+  .name{
+    position: static;
+    transform: none;
+    max-width: none;
+  }
+
+  .wall{
+    position: static;
+    transform: none;
+    max-width: none;
+  }
+
+  .photo{
     position: relative;
-    overflow: hidden;
-}
+    left: auto;
+    transform: none;
+    width: 100%;
+    max-width: 440px;
+    margin: 24px auto 0;
+  }
 
-.name{
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 2;
-    max-width: 250px;
-}
+  .photo img{
+    position: static;
+    transform: none;
+    display: block;
+    width: 100%;
+    max-width: none;
+  }
 
-.name h1{
-    font-family: var(--font-heading);
-    font-size: 50px;
-}
-
-.name p{
-    margin-top: -3%;
-    font-size: 14x;
-}
-
-.name button{
-    padding: 12px 24px;
-    font-size: 14px;
-    font-weight: 400;
-    text-decoration: none;
-    background-color: #111318;
-    color: #ffffff;
-    border: none;
-    border-radius: 32px;
-    margin-top: -10px;
-    cursor: pointer;
-}
-
-.photo img{
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translate(-50%);
-    max-height: 80vh;
+  .frame{
+    border: 2px solid #111318;
+    z-index: 3;
+    height: 50px;
+    width: 500px;
+  }
 }

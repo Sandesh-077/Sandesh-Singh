@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portfolio home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;display=swap">
+<style>
+body{margin:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+.panel{transition:flex-grow .35s ease}
+@media (prefers-reduced-motion: reduce){.panel{transition:none}}
+.el{transition:transform .2s ease}
+.el:hover{transform:translateY(-6px)}
+@media (max-width: 760px){.table{grid-template-columns:repeat(2,minmax(0,1fr))!important}.el{grid-column:auto!important;grid-row:auto!important}.wide{grid-column:1 / -1!important;grid-row:auto!important}}
+@media (prefers-reduced-motion: reduce){.el{transition:none}}
+.medal svg{transform-origin:50% 0}
+.medal:hover svg{animation:swing 1.1s ease-in-out}
+@keyframes swing{0%,100%{transform:rotate(0)}25%{transform:rotate(9deg)}55%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
+@media (prefers-reduced-motion: reduce){.medal:hover svg{animation:none}}
+.medal svg{animation:sway 4.2s ease-in-out infinite}
+.medal:nth-child(even) svg{animation-delay:-2.1s}
+@keyframes sway{0%,100%{transform:rotate(2.5deg)}50%{transform:rotate(-2.5deg)}}
+@media (prefers-reduced-motion: reduce){.medal svg,.medal:hover svg{animation:none}}
+.medal{transform-origin:50% 0;transition:transform .25s ease, opacity .25s ease}
+.row:hover .medal{opacity:.4}
+.row .medal:hover,.row .medal:focus-visible{opacity:1;transform:scale(1.16)}
+.pop{animation:pop .3s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.medal{transition:none}.pop{animation:none}}
+.case,.disc{transition:transform .35s ease, opacity .35s ease}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.case,.disc{transition:none}.spin{animation:none!important}}
+</style>
+</helmet>
+<div style="background: #F3F4F6; color: #111318; font-family: Inter, system-ui, sans-serif; line-height: 1.6">
+<dc-import name="Landing" hint-size="100%,800px"></dc-import>
+
+<div id="work">
+<dc-import name="WorkSpotlight" hint-size="100%,900px"></dc-import>
+</div>
+
+<div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); box-sizing: border-box">
+
+<section id="research" style="display: flex; flex-direction: column; gap: 32px; padding-bottom: 96px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 52px; line-height: 1.1; letter-spacing: -0.02em">Research</h2>
+<div style="background: #FFFFFF; border: 1.5px solid #111318; border-radius: 24px; padding: clamp(16px, 2.5vw, 24px); display: flex; flex-direction: column; gap: 24px">
+<div>
+<sc-if value="{{is1}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 28px">
+<div style="flex: 1 1 250px; display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; align-self: flex-start; font-size: 40px; line-height: 1; background: #111318; color: #FFFFFF; padding: 14px 20px; border-radius: 16px">Q1 journal</span>
+<div><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 72px; line-height: 1">4.9</div><div style="font-weight: 600">Impact Factor, 2025</div></div>
+<div style="padding-top: 16px; border-top: 1.5px solid #111318"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.3">Geomatics, Natural Hazards and Risk</div><div style="color: #474D59">Taylor &amp; Francis, open access</div><div style="color: #474D59">Published 17 August 2026</div></div>
+<a href="https://doi.org/10.1080/19475705.2026.2719295" style="font: inherit; font-weight: 600; min-height: 48px; box-sizing: border-box; padding: 0 24px; border-radius: 999px; display: flex; align-items: center; justify-content: center; cursor: pointer; background: #111318; color: #FFFFFF">Read full paper</a>
+<button type="button" onClick="{{toggleCite}}" aria-expanded="{{citeOpen}}" style="font: inherit; font-weight: 600; min-height: 48px; box-sizing: border-box; padding: 0 24px; border-radius: 999px; display: flex; align-items: center; justify-content: center; cursor: pointer; background: #FFFFFF; color: #111318; border: 1.5px solid #111318">Cite it</button>
+</div>
+<figure style="flex: 999 1 520px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 8px">
+<img src="/_blob/f7faad44d75b11baaf6bfe8bd189f536" alt="First page of the research article A Sentinel-1 SAR time-series framework for seasonal road surface vulnerability assessment and landslide precursor detection in monsoon-affected Nepal, by Sidant Chaturbedi, Basu Dev Ghimire and Sandesh Singh, showing the title and abstract" style="width: 100%; height: auto; display: block; border: 1px solid #C9CDD5">
+<figcaption style="font-size: 13px; color: #474D59">© 2026 The Authors. Published by Taylor &amp; Francis under CC BY 4.0.</figcaption>
+</figure>
+</div>
+<sc-if value="{{citeOpen}}" hint-placeholder-val="{{false}}">
+<div style="margin-top: 20px; background: #F1F2F5; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+<p style="margin: 0; user-select: all">Sidant Chaturbedi, Basu Dev Ghimire &amp; Sandesh Singh (2026) A Sentinel-1 SAR time-series framework for seasonal road surface vulnerability assessment and landslide precursor detection in monsoon-affected Nepal, Geomatics, Natural Hazards and Risk, 17:1, 2719295, DOI: 10.1080/19475705.2026.2719295</p>
+<button type="button" onClick="{{copyCite}}" style="font: inherit; font-weight: 600; min-height: 48px; box-sizing: border-box; padding: 0 24px; border-radius: 999px; display: flex; align-items: center; justify-content: center; cursor: pointer; background: #111318; color: #FFFFFF; border: 0">Copy citation</button>
+<span role="status" style="font-size: 14px; font-weight: 600">{{copyNote}}</span>
+</div>
+</sc-if>
+</sc-if>
+<sc-if value="{{is2}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 28px">
+<div style="flex: 1 1 250px; display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; align-self: flex-start; font-size: 40px; line-height: 1; background: #111318; color: #FFFFFF; padding: 14px 20px; border-radius: 16px">Dataset</span>
+<div><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.3">Zenodo</div><div style="color: #474D59">Open data, CC BY 4.0</div><div style="color: #474D59">Published 26 November 2026</div></div>
+<div style="padding-top: 16px; border-top: 1.5px solid #111318; font-weight: 600">Paper submitted to Earth System Science Data</div>
+<a href="https://doi.org/10.5281/zenodo.24548447" style="font: inherit; font-weight: 600; min-height: 48px; box-sizing: border-box; padding: 0 24px; border-radius: 999px; display: flex; align-items: center; justify-content: center; cursor: pointer; background: #111318; color: #FFFFFF">Open dataset</a>
+<button type="button" onClick="{{toggleCite}}" aria-expanded="{{citeOpen}}" style="font: inherit; font-weight: 600; min-height: 48px; box-sizing: border-box; padding: 0 24px; border-radius: 999px; display: flex; align-items: center; justify-content: center; cursor: pointer; background: #FFFFFF; color: #111318; border: 1.5px solid #111318">Cite it</button>
+</div>
+<article style="flex: 999 1 520px; min-width: 0; box-sizing: border-box; border: 1px solid #C9CDD5; padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 16px; font-family: 'STIX Two Text', 'Times New Roman', serif; font-size: 17px; line-height: 1.55">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid #141414; font-size: 13px"><span>ZENODO DATASET</span><span>DOI 10.5281/zenodo.24548447</span></div>
+<h3 style="margin: 0; font-size: 30px; line-height: 1.25; font-weight: 600">Calember MEH v1.0.0: MODIS-equivalent hotspots from VIIRS, 2000–2026</h3>
+<div><div>Sidant Chaturbedi, Sandesh Singh and Basu Dev Ghimire</div><div style="font-style: italic">St. Xavier's College, Maitighar</div></div>
+<p style="margin: 0">A monthly global record of active-fire hotspots that puts newer VIIRS satellite detections on the same scale as the older MODIS ones, so fire activity can be compared from 2000 to 2026. A machine-learning model does the conversion from 2020, and every value comes with an uncertainty.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 0 24px">
+<div style="flex: 1 1 130px; padding: 12px 0; border-top: 1.5px solid #141414"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2">2000 to 2026</div><div style="font-size: 14px">monthly, global</div></div>
+<div style="flex: 1 1 130px; padding: 12px 0; border-top: 1.5px solid #141414"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2">253 km²</div><div style="font-size: 14px">mean hexagon cell</div></div>
+<div style="flex: 1 1 130px; padding: 12px 0; border-top: 1.5px solid #141414"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2">869 MB</div><div style="font-size: 14px">data, models and code</div></div>
+</div>
+<p style="margin: 0; font-size: 15px"><em>Keywords</em>: active fire; hotspots; MODIS; VIIRS; harmonization</p>
+</article>
+</div>
+<sc-if value="{{citeOpen}}" hint-placeholder-val="{{false}}">
+<div style="margin-top: 20px; background: #F1F2F5; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+<p style="margin: 0; user-select: all; overflow-wrap: anywhere">Chaturbedi, S., Singh, S., &amp; Ghimire, B. D. (2026). Calember MEH v1.0.0: MODIS-equivalent hotspots from VIIRS, 2000–2026 [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24548447</p>
+<button type="button" onClick="{{copyCite}}" style="font: inherit; font-weight: 600; min-height: 48px; box-sizing: border-box; padding: 0 24px; border-radius: 999px; display: flex; align-items: center; justify-content: center; cursor: pointer; background: #111318; color: #FFFFFF; border: 0">Copy citation</button>
+<span role="status" style="font-size: 14px; font-weight: 600">{{copyNote}}</span>
+</div>
+</sc-if>
+</sc-if>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<button type="button" onClick="{{prev}}" aria-label="Previous paper" style="width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid #111318; background: #FFFFFF; color: #111318; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<div style="display: flex; gap: 10px">
+<button type="button" onClick="{{go1}}" aria-label="Show paper 1" aria-pressed="{{is1}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #111318; background: {{bg1}}; color: {{fg1}}; font: inherit; font-weight: 600; cursor: pointer; padding: 0">1</button>
+<button type="button" onClick="{{go2}}" aria-label="Show paper 2" aria-pressed="{{is2}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #111318; background: {{bg2}}; color: {{fg2}}; font: inherit; font-weight: 600; cursor: pointer; padding: 0">2</button>
+</div>
+<button type="button" onClick="{{next}}" aria-label="Next paper" style="width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid #111318; background: #FFFFFF; color: #111318; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+</section>
+
+<div id="leadership" style="margin-bottom: 96px; border-radius: 24px; overflow: hidden">
+<dc-import name="LeadCards" hint-size="100%,800px"></dc-import>
+</div>
+
+<section id="about" style="display: flex; flex-direction: column; gap: 28px; padding-bottom: 96px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<div data-picture-slot="" style="width: 112px; height: 112px; flex: none; border-radius: 50%; overflow: hidden; background: #E4E7EC; color: #3F4450; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">Photo</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; margin: 0; font-size: 52px; line-height: 1.1; letter-spacing: -0.02em">About me</h2>
+<p style="margin: 0; font-size: 20px; color: #474D59">I'm Sandesh. I work in three places.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<button type="button" class="panel" onClick="{{open0}}" aria-pressed="{{on0}}" style="flex: {{grow0}} 1 0; min-width: min(100%, 240px); min-height: 480px; box-sizing: border-box; padding: 28px; border: 0; border-radius: 28px; background: #2B47E5; color: #FFFFFF; font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; gap: 20px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.15; letter-spacing: -0.02em">On screen</span>
+<svg viewBox="0 0 200 160" aria-hidden="true" style="width: 100%; max-width: 280px; height: auto; align-self: center">
+<rect x="8" y="24" width="140" height="100" rx="10" fill="#FFFFFF"></rect><circle cx="22" cy="38" r="3" fill="#111318"></circle><circle cx="32" cy="38" r="3" fill="#111318"></circle>
+<rect x="20" y="52" width="76" height="10" rx="5" fill="#111318"></rect><rect x="20" y="70" width="56" height="6" rx="3" fill="#B9BEC8"></rect><rect x="20" y="92" width="44" height="18" rx="9" fill="#FF5A36"></rect>
+<rect x="128" y="56" width="62" height="96" rx="12" fill="#111318"></rect><rect x="136" y="68" width="46" height="36" rx="6" fill="#C6FF4D"></rect><rect x="136" y="112" width="46" height="6" rx="3" fill="#FFFFFF"></rect><rect x="136" y="126" width="32" height="6" rx="3" fill="#8B919C"></rect>
+</svg>
+<span style="min-height: 108px; font-size: 18px; font-weight: 500; line-height: 1.5"><sc-if value="{{on0}}" hint-placeholder-val="{{false}}">I build websites and apps.</sc-if></span>
+</button>
+<button type="button" class="panel" onClick="{{open1}}" aria-pressed="{{on1}}" style="flex: {{grow1}} 1 0; min-width: min(100%, 240px); min-height: 480px; box-sizing: border-box; padding: 28px; border: 0; border-radius: 28px; background: #C6FF4D; color: #111318; font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; gap: 20px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.15; letter-spacing: -0.02em">Off screen</span>
+<svg viewBox="0 0 200 160" aria-hidden="true" style="width: 100%; max-width: 280px; height: auto; align-self: center">
+<path d="M100 36V18" stroke="#111318" stroke-width="5"></path><circle cx="100" cy="14" r="8" fill="#111318"></circle>
+<rect x="54" y="36" width="92" height="66" rx="20" fill="#111318"></rect><circle cx="80" cy="68" r="11" fill="#FFFFFF"></circle><circle cx="120" cy="68" r="11" fill="#FFFFFF"></circle>
+<rect x="36" y="112" width="128" height="34" rx="17" fill="#111318"></rect><circle cx="56" cy="129" r="10" fill="#FFFFFF"></circle><circle cx="100" cy="129" r="10" fill="#FFFFFF"></circle><circle cx="144" cy="129" r="10" fill="#FFFFFF"></circle>
+</svg>
+<span style="min-height: 108px; font-size: 18px; font-weight: 500; line-height: 1.5"><sc-if value="{{on1}}" hint-placeholder-val="{{false}}">I build robots: code that moves something real.</sc-if></span>
+</button>
+<button type="button" class="panel" onClick="{{open2}}" aria-pressed="{{on2}}" style="flex: {{grow2}} 1 0; min-width: min(100%, 240px); min-height: 480px; box-sizing: border-box; padding: 28px; border: 0; border-radius: 28px; background: #111318; color: #FFFFFF; font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; gap: 20px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.15; letter-spacing: -0.02em">From orbit</span>
+<svg viewBox="0 0 200 160" aria-hidden="true" style="width: 100%; max-width: 280px; height: auto; align-self: center">
+<g transform="rotate(20 134 40)"><rect x="84" y="30" width="34" height="20" rx="3" fill="#2B47E5"></rect><rect x="122" y="28" width="24" height="24" rx="5" fill="#FFFFFF"></rect><rect x="150" y="30" width="34" height="20" rx="3" fill="#2B47E5"></rect></g>
+<g fill="none" stroke="#C6FF4D" stroke-width="3" stroke-linecap="round"><path d="M114 62q-8 6-18 6"></path><path d="M122 74q-13 11-32 11"></path><path d="M130 86q-19 17-48 17"></path></g>
+<path d="M0 160L52 92l26 30 22-24 40 38 24-18 36 42z" fill="#FFFFFF"></path><path d="M8 156q40-30 62-8t60-6 62 8" fill="none" stroke="#111318" stroke-width="5"></path>
+</svg>
+<span style="min-height: 108px; font-size: 18px; font-weight: 500; line-height: 1.5"><sc-if value="{{on2}}" hint-placeholder-val="{{true}}">I co-authored research that uses Sentinel-1 satellite radar to assess road risk and spot early landslide signals in Nepal.</sc-if></span>
+</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-weight: 600"><span>St. Xavier's College, Kathmandu</span><span>Now: interning at National Innovation Center Nepal</span></div>
+</section>
+
+<section id="background" style="display: flex; flex-direction: column; gap: 96px; padding-bottom: 96px">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; margin: 0; font-size: clamp(36px, 4.6vw, 52px); line-height: 1.1; letter-spacing: -0.03em">Where I've been</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<div class="pass" style="flex: 1 1 440px; min-width: 0; display: flex; flex-wrap: wrap; border: 2px solid #111318; border-radius: 18px; overflow: hidden; background: #FFFFFF">
+<div style="flex: 999 1 280px; min-width: 0; display: flex; flex-direction: column">
+<div style="background: #FF5A36; color: #111318; padding: 10px 22px; display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 700"><span>WORK PASS</span><span>KATHMANDU</span></div>
+<div style="padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 30px; line-height: 1.2; letter-spacing: -0.02em"><span>Jul 2026</span><span aria-hidden="true" style="flex: 1; min-width: 30px; border-top: 2px dashed #111318"></span><span>Now</span></div>
+<div><div style="font-size: 18px; font-weight: 600; line-height: 1.35">Electronics and Education Intern</div><div style="color: #474D59">National Innovation Center Nepal</div></div>
+</div>
+</div>
+<div aria-hidden="true" style="flex: 1 0 84px; min-height: 64px; box-sizing: border-box; border-left: 2px dashed #111318; padding: 18px; display: flex; align-items: stretch; justify-content: center"><div style="width: 48px; background: repeating-linear-gradient(to bottom, #111318 0px, #111318 3px, #FFFFFF 3px, #FFFFFF 6px, #111318 6px, #111318 7px, #FFFFFF 7px, #FFFFFF 12px)"></div></div>
+</div>
+<div class="pass" style="flex: 1 1 440px; min-width: 0; display: flex; flex-wrap: wrap; border: 2px solid #111318; border-radius: 18px; overflow: hidden; background: #FFFFFF">
+<div style="flex: 999 1 280px; min-width: 0; display: flex; flex-direction: column">
+<div style="background: #FF5A36; color: #111318; padding: 10px 22px; display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 700"><span>WORK PASS</span><span>KATHMANDU</span></div>
+<div style="padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 30px; line-height: 1.2; letter-spacing: -0.02em"><span>Jun 2025</span><span aria-hidden="true" style="flex: 1; min-width: 30px; border-top: 2px dashed #111318"></span><span>Aug 2025</span></div>
+<div><div style="font-size: 18px; font-weight: 600; line-height: 1.35">Technical Assistant</div><div style="color: #474D59">Navodaya Shishu Sadan English Secondary School</div></div>
+</div>
+</div>
+<div aria-hidden="true" style="flex: 1 0 84px; min-height: 64px; box-sizing: border-box; border-left: 2px dashed #111318; padding: 18px; display: flex; align-items: stretch; justify-content: center"><div style="width: 48px; background: repeating-linear-gradient(to bottom, #111318 0px, #111318 3px, #FFFFFF 3px, #FFFFFF 6px, #111318 6px, #111318 7px, #FFFFFF 7px, #FFFFFF 12px)"></div></div>
+</div>
+<div class="pass" style="flex: 1 1 440px; min-width: 0; display: flex; flex-wrap: wrap; border: 2px solid #111318; border-radius: 18px; overflow: hidden; background: #FFFFFF">
+<div style="flex: 999 1 280px; min-width: 0; display: flex; flex-direction: column">
+<div style="background: #2B47E5; color: #FFFFFF; padding: 10px 22px; display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 700"><span>STUDY PASS</span><span>KATHMANDU</span></div>
+<div style="padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 30px; line-height: 1.2; letter-spacing: -0.02em"><span>Jun 2024</span><span aria-hidden="true" style="flex: 1; min-width: 30px; border-top: 2px dashed #111318"></span><span>Aug 2026</span></div>
+<div><div style="font-size: 18px; font-weight: 600; line-height: 1.35">A Levels</div><div style="color: #474D59">St. Xavier's College, Maitighar</div></div>
+</div>
+</div>
+<div aria-hidden="true" style="flex: 1 0 84px; min-height: 64px; box-sizing: border-box; border-left: 2px dashed #111318; padding: 18px; display: flex; align-items: stretch; justify-content: center"><div style="width: 48px; background: repeating-linear-gradient(to bottom, #111318 0px, #111318 3px, #FFFFFF 3px, #FFFFFF 6px, #111318 6px, #111318 7px, #FFFFFF 7px, #FFFFFF 12px)"></div></div>
+</div>
+<div class="pass" style="flex: 1 1 440px; min-width: 0; display: flex; flex-wrap: wrap; border: 2px solid #111318; border-radius: 18px; overflow: hidden; background: #FFFFFF">
+<div style="flex: 999 1 280px; min-width: 0; display: flex; flex-direction: column">
+<div style="background: #2B47E5; color: #FFFFFF; padding: 10px 22px; display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 700"><span>STUDY PASS</span><span>KATHMANDU</span></div>
+<div style="padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 30px; line-height: 1.2; letter-spacing: -0.02em"><span>Apr 2017</span><span aria-hidden="true" style="flex: 1; min-width: 30px; border-top: 2px dashed #111318"></span><span>Apr 2024</span></div>
+<div><div style="font-size: 18px; font-weight: 600; line-height: 1.35">Secondary level</div><div style="color: #474D59">Navodaya Shishu Sadan English Secondary School</div></div>
+</div>
+</div>
+<div aria-hidden="true" style="flex: 1 0 84px; min-height: 64px; box-sizing: border-box; border-left: 2px dashed #111318; padding: 18px; display: flex; align-items: stretch; justify-content: center"><div style="width: 48px; background: repeating-linear-gradient(to bottom, #111318 0px, #111318 3px, #FFFFFF 3px, #FFFFFF 6px, #111318 6px, #111318 7px, #FFFFFF 7px, #FFFFFF 12px)"></div></div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; margin: 0; font-size: clamp(36px, 4.6vw, 52px); line-height: 1.1; letter-spacing: -0.03em">Skills, by element</h2>
+<div class="table" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(124px, auto); gap: 10px">
+<div class="wide" aria-live="polite" style="grid-column: 2 / 6; grid-row: 1; min-width: 0; box-sizing: border-box; margin: 0 14px; padding: 4px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 72px; line-height: 1; letter-spacing: -0.05em">{{curSym}}</span>
+<div style="flex: 1 1 220px; min-width: 0"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.25">{{curName}}</div><div style="color: #474D59">{{curDetail}}</div></div>
+</div>
+<button type="button" class="el" onClick="{{el0}}" onMouseEnter="{{el0}}" aria-pressed="{{elOn0}}" style="grid-column: 1; grid-row: 1; font: inherit; text-align: left; cursor: pointer; min-width: 0; box-sizing: border-box; padding: 10px 12px; border: 2px solid #111318; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 2px; background: {{elBg0}}; color: {{elFg0}}">
+<span style="font-size: 12px; font-weight: 600">1</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 42px; line-height: 1; letter-spacing: -0.03em">Wb</span>
+<span style="font-size: 13px; font-weight: 600; line-height: 1.3">Web dev</span>
+</button>
+<button type="button" class="el" onClick="{{el1}}" onMouseEnter="{{el1}}" aria-pressed="{{elOn1}}" style="grid-column: 1; grid-row: 2; font: inherit; text-align: left; cursor: pointer; min-width: 0; box-sizing: border-box; padding: 10px 12px; border: 2px solid #111318; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 2px; background: {{elBg1}}; color: {{elFg1}}">
+<span style="font-size: 12px; font-weight: 600">2</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 42px; line-height: 1; letter-spacing: -0.03em">Ts</span>
+<span style="font-size: 13px; font-weight: 600; line-height: 1.3">TypeScript</span>
+</button>
+<button type="button" class="el" onClick="{{el2}}" onMouseEnter="{{el2}}" aria-pressed="{{elOn2}}" style="grid-column: 1; grid-row: 3; font: inherit; text-align: left; cursor: pointer; min-width: 0; box-sizing: border-box; padding: 10px 12px; border: 2px solid #111318; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 2px; background: {{elBg2}}; color: {{elFg2}}">
+<span style="font-size: 12px; font-weight: 600">3</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 42px; line-height: 1; letter-spacing: -0.03em">Js</span>
+<span style="font-size: 13px; font-weight: 600; line-height: 1.3">JavaScript</span>
+</button>
+<button type="button" class="el" onClick="{{el3}}" onMouseEnter="{{el3}}" aria-pressed="{{elOn3}}" style="grid-column: 2; grid-row: 2; font: inherit; text-align: left; cursor: pointer; min-width: 0; box-sizing: border-box; padding: 10px 12px; border: 2px solid #111318; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 2px; background: {{elBg3}}; color: {{elFg3}}">
+<span style="font-size: 12px; font-weight: 600">4</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 42px; line-height: 1; letter-spacing: -0.03em">Py</span>
+<span style="font-size: 13px; font-weight: 600; line-height: 1.3">Python</span>
+</button>
+<button type="button" class="el" onClick="{{el4}}" onMouseEnter="{{el4}}" aria-pressed="{{elOn4}}" style="grid-column: 2; grid-row: 3; font: inherit; text-align: left; cursor: pointer; min-width: 0; box-sizing: border-box; padding: 10px 12px; border: 2px solid #111318; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 2px; background: {{elBg4}}; color: {{elFg4}}">
+<span style="font-size: 12px; font-weight: 600">5</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 42px; line-height: 1; letter-spacing: -0.03em">Cp</span>
+<span style="font-size: 13px; font-weight: 600; line-height: 1.3">C++</span>
+</button>
+<button type="button" class="el" onClick="{{el5}}" onMouseEnter="{{el5}}" aria-pressed="{{elOn5}}" style="grid-column: 3; grid-row: 3; font: inherit; text-align: left; cursor: pointer; min-width: 0; box-sizing: border-box; padding: 10px 12px; border: 2px solid #111318; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 2px; background: {{elBg5}}; color: {{elFg5}}">
+<span style="font-size: 12px; font-weight: 600">6</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 42px; line-height: 1; letter-spacing: -0.03em">Jv</span>
+<span style="font-size: 13px; font-weight: 600; line-height: 1.3">Java</span>
+</button>
+<button type="button" class="el" onClick="{{el6}}" onMouseEnter="{{el6}}" aria-pressed="{{elOn6}}" style="grid-column: 4; grid-row: 3; font: inherit; text-align: left; cursor: pointer; min-width: 0; box-sizing: border-box; padding: 10px 12px; border: 2px solid #111318; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 2px; background: {{elBg6}}; color: {{elFg6}}">
+<span style="font-size: 12px; font-weight: 600">7</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 42px; line-height: 1; letter-spacing: -0.03em">Fl</span>
+<span style="font-size: 13px; font-weight: 600; line-height: 1.3">Flutter</span>
+</button>
+<button type="button" class="el" onClick="{{el7}}" onMouseEnter="{{el7}}" aria-pressed="{{elOn7}}" style="grid-column: 5; grid-row: 2; font: inherit; text-align: left; cursor: pointer; min-width: 0; box-sizing: border-box; padding: 10px 12px; border: 2px solid #111318; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 2px; background: {{elBg7}}; color: {{elFg7}}">
+<span style="font-size: 12px; font-weight: 600">8</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 42px; line-height: 1; letter-spacing: -0.03em">Rb</span>
+<span style="font-size: 13px; font-weight: 600; line-height: 1.3">Robotics</span>
+</button>
+<button type="button" class="el" onClick="{{el8}}" onMouseEnter="{{el8}}" aria-pressed="{{elOn8}}" style="grid-column: 5; grid-row: 3; font: inherit; text-align: left; cursor: pointer; min-width: 0; box-sizing: border-box; padding: 10px 12px; border: 2px solid #111318; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 2px; background: {{elBg8}}; color: {{elFg8}}">
+<span style="font-size: 12px; font-weight: 600">9</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 42px; line-height: 1; letter-spacing: -0.03em">Ar</span>
+<span style="font-size: 13px; font-weight: 600; line-height: 1.3">Arduino</span>
+</button>
+<button type="button" class="el" onClick="{{el9}}" onMouseEnter="{{el9}}" aria-pressed="{{elOn9}}" style="grid-column: 6; grid-row: 1; font: inherit; text-align: left; cursor: pointer; min-width: 0; box-sizing: border-box; padding: 10px 12px; border: 2px solid #111318; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 2px; background: {{elBg9}}; color: {{elFg9}}">
+<span style="font-size: 12px; font-weight: 600">10</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 42px; line-height: 1; letter-spacing: -0.03em">Dt</span>
+<span style="font-size: 13px; font-weight: 600; line-height: 1.3">Data</span>
+</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; font-weight: 600">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 4px; border: 2px solid #111318; background: #C6FF4D"></span>Web</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 4px; border: 2px solid #111318; background: #FF5A36"></span>Apps</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 4px; border: 2px solid #111318; background: #2B47E5"></span>Code</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 4px; border: 2px solid #111318; background: #FFD84D"></span>Hardware</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 4px; border: 2px solid #111318; background: #FFFFFF"></span>Data</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 28px">
+<h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; margin: 0; font-size: clamp(36px, 4.6vw, 52px); line-height: 1.1; letter-spacing: -0.03em">Achievements</h2>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 40px">
+<div style="flex: 999 1 520px; min-width: 0">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; color: #111318">
+<div aria-live="polite" style="min-height: 140px; display: flex; flex-direction: column; justify-content: flex-end; text-align: center">
+<sc-if value="{{medalOn0}}" hint-placeholder-val="{{true}}"><div class="pop"><div style="margin-bottom: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; display: inline-block; background: #111318; color: #C6FF4D; border-radius: 999px; padding: 6px 16px; font-size: 13px">Achievement unlocked · 1 of 5</span></div><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 4vw, 44px); line-height: 1.35; letter-spacing: -0.03em; background: linear-gradient(transparent 62%, #AEB9F7 62%, #AEB9F7 92%, transparent 92%); padding: 0 8px">NASA Space Apps Challenge</span><div style="margin-top: 6px; font-size: 15px; font-weight: 600; color: #474D59">2024</div></div></sc-if>
+<sc-if value="{{medalOn1}}" hint-placeholder-val="{{false}}"><div class="pop"><div style="margin-bottom: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; display: inline-block; background: #111318; color: #C6FF4D; border-radius: 999px; padding: 6px 16px; font-size: 13px">Achievement unlocked · 2 of 5</span></div><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 4vw, 44px); line-height: 1.35; letter-spacing: -0.03em; background: linear-gradient(transparent 62%, #FFB29F 62%, #FFB29F 92%, transparent 92%); padding: 0 8px">National AI Olympiad</span></div></sc-if>
+<sc-if value="{{medalOn2}}" hint-placeholder-val="{{false}}"><div class="pop"><div style="margin-bottom: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; display: inline-block; background: #111318; color: #C6FF4D; border-radius: 999px; padding: 6px 16px; font-size: 13px">Achievement unlocked · 3 of 5</span></div><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 4vw, 44px); line-height: 1.35; letter-spacing: -0.03em; background: linear-gradient(transparent 62%, #C6FF4D 62%, #C6FF4D 92%, transparent 92%); padding: 0 8px">Cambridge Code League</span></div></sc-if>
+<sc-if value="{{medalOn3}}" hint-placeholder-val="{{false}}"><div class="pop"><div style="margin-bottom: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; display: inline-block; background: #111318; color: #C6FF4D; border-radius: 999px; padding: 6px 16px; font-size: 13px">Achievement unlocked · 4 of 5</span></div><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 4vw, 44px); line-height: 1.35; letter-spacing: -0.03em; background: linear-gradient(transparent 62%, #FFD84D 62%, #FFD84D 92%, transparent 92%); padding: 0 8px">Coding Kickstart 2.0: Python</span></div></sc-if>
+<sc-if value="{{medalOn4}}" hint-placeholder-val="{{false}}"><div class="pop"><div style="margin-bottom: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; display: inline-block; background: #111318; color: #C6FF4D; border-radius: 999px; padding: 6px 16px; font-size: 13px">Achievement unlocked · 5 of 5</span></div><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 4vw, 44px); line-height: 1.35; letter-spacing: -0.03em; background: linear-gradient(transparent 62%, #D5D9E0 62%, #D5D9E0 92%, transparent 92%); padding: 0 8px">DIY Stars</span></div></sc-if>
+</div>
+<div class="row" style="width: 100%; max-width: 620px; box-sizing: border-box; border-top: 3px solid #111318; padding: 0 16px 48px; display: flex; justify-content: center; align-items: flex-start">
+<button type="button" class="medal" onClick="{{medal0}}" onMouseEnter="{{medal0}}" aria-pressed="{{medalOn0}}" aria-label="NASA Space Apps Challenge 2024" style="flex: 0 1 108px; min-width: 0; padding: 0; border: 0; background: transparent; cursor: pointer">
+<svg viewBox="0 0 100 202" aria-hidden="true" style="width: 100%; height: auto; display: block; overflow: visible">
+<g stroke="#111318" stroke-width="3" stroke-linejoin="round">
+<path d="M24 0h20l16 120H44z" fill="#2B47E5"></path><path d="M76 0H56L40 120h16z" fill="#2B47E5"></path>
+<circle cx="50" cy="124" r="7" fill="none"></circle>
+<circle cx="50" cy="162" r="36" fill="#F6D365"></circle><circle cx="50" cy="162" r="27" fill="none"></circle>
+</g>
+<g transform="translate(50 162)" stroke="#111318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M0-17c8 6 10 15 8 25H-8c-2-10 0-19 8-25z" fill="#FFFFFF"></path><circle cx="0" cy="-4" r="3.5"></circle><path d="M-8 1l-7 11h8M8 1l7 11H7M0 12v7"></path></g>
+</svg>
+</button>
+<button type="button" class="medal" onClick="{{medal1}}" onMouseEnter="{{medal1}}" aria-pressed="{{medalOn1}}" aria-label="National AI Olympiad" style="flex: 0 1 108px; min-width: 0; padding: 0; border: 0; background: transparent; cursor: pointer">
+<svg viewBox="0 0 100 148" aria-hidden="true" style="width: 100%; height: auto; display: block; overflow: visible">
+<g stroke="#111318" stroke-width="3" stroke-linejoin="round">
+<path d="M24 0h20l16 66H44z" fill="#FF5A36"></path><path d="M76 0H56L40 66h16z" fill="#FF5A36"></path>
+<circle cx="50" cy="70" r="7" fill="none"></circle>
+<circle cx="50" cy="108" r="36" fill="#F6D365"></circle><circle cx="50" cy="108" r="27" fill="none"></circle>
+</g>
+<g transform="translate(50 108)" stroke="#111318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="-11" y="-11" width="22" height="22" rx="3" fill="#FFFFFF"></rect><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"></path></g>
+</svg>
+</button>
+<button type="button" class="medal" onClick="{{medal2}}" onMouseEnter="{{medal2}}" aria-pressed="{{medalOn2}}" aria-label="Cambridge Code League" style="flex: 0 1 108px; min-width: 0; padding: 0; border: 0; background: transparent; cursor: pointer">
+<svg viewBox="0 0 100 232" aria-hidden="true" style="width: 100%; height: auto; display: block; overflow: visible">
+<g stroke="#111318" stroke-width="3" stroke-linejoin="round">
+<path d="M24 0h20l16 150H44z" fill="#C6FF4D"></path><path d="M76 0H56L40 150h16z" fill="#C6FF4D"></path>
+<circle cx="50" cy="154" r="7" fill="none"></circle>
+<circle cx="50" cy="192" r="36" fill="#F6D365"></circle><circle cx="50" cy="192" r="27" fill="none"></circle>
+</g>
+<g transform="translate(50 192)" stroke="#111318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M-8-9l-9 9 9 9M8-9l9 9-9 9M3-13l-6 26"></path></g>
+</svg>
+</button>
+<button type="button" class="medal" onClick="{{medal3}}" onMouseEnter="{{medal3}}" aria-pressed="{{medalOn3}}" aria-label="Coding Kickstart 2.0: Python" style="flex: 0 1 108px; min-width: 0; padding: 0; border: 0; background: transparent; cursor: pointer">
+<svg viewBox="0 0 100 166" aria-hidden="true" style="width: 100%; height: auto; display: block; overflow: visible">
+<g stroke="#111318" stroke-width="3" stroke-linejoin="round">
+<path d="M24 0h20l16 84H44z" fill="#FFFFFF"></path><path d="M76 0H56L40 84h16z" fill="#FFFFFF"></path>
+<circle cx="50" cy="88" r="7" fill="none"></circle>
+<circle cx="50" cy="126" r="36" fill="#F6D365"></circle><circle cx="50" cy="126" r="27" fill="none"></circle>
+</g>
+<g transform="translate(50 126)" stroke="#111318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M-14-9l10 9-10 9M1 11h14"></path></g>
+</svg>
+</button>
+<button type="button" class="medal" onClick="{{medal4}}" onMouseEnter="{{medal4}}" aria-pressed="{{medalOn4}}" aria-label="DIY Stars" style="flex: 0 1 108px; min-width: 0; padding: 0; border: 0; background: transparent; cursor: pointer">
+<svg viewBox="0 0 100 194" aria-hidden="true" style="width: 100%; height: auto; display: block; overflow: visible">
+<g stroke="#111318" stroke-width="3" stroke-linejoin="round">
+<path d="M24 0h20l16 112H44z" fill="#111318"></path><path d="M76 0H56L40 112h16z" fill="#111318"></path>
+<circle cx="50" cy="116" r="7" fill="none"></circle>
+<circle cx="50" cy="154" r="36" fill="#F6D365"></circle><circle cx="50" cy="154" r="27" fill="none"></circle>
+</g>
+<g transform="translate(50 154)" stroke="#111318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle r="13" stroke-width="7" stroke-dasharray="5.1 5.1"></circle><circle r="9" fill="#FFFFFF"></circle><circle r="3" fill="#111318"></circle></g>
+</svg>
+</button>
+</div>
+</div>
+</div>
+<div role="group" aria-label="Honours" style="flex: 1 1 280px; max-width: 320px; box-sizing: border-box; padding-left: 52px; margin-bottom: 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 3px">
+<button type="button" class="case" onClick="{{medal0}}" onMouseEnter="{{medal0}}" aria-pressed="{{medalOn0}}" style="position: relative; width: 100%; min-height: 58px; padding: 0; border: 0; background: transparent; font: inherit; text-align: left; cursor: pointer; transform: {{caseShift0}}">
+<span aria-hidden="true" class="disc" style="position: absolute; left: 2px; top: 2px; width: 54px; height: 54px; transform: {{discShift0}}; opacity: {{discShow0}}"><span class="spin" style="display: block; width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%; border: 2px solid #111318; background: radial-gradient(circle, #FFFFFF 0px, #FFFFFF 5px, #111318 5px, #111318 7px, #AEB9F7 7px, #AEB9F7 15px, transparent 15px), conic-gradient(#D5D9E0, #FFFFFF, #AEB9F7, #C6FF4D, #FFFFFF, #FFB29F, #D5D9E0, #FFFFFF, #AEB9F7, #D5D9E0); animation: {{discSpin0}}"></span></span>
+<span class="face" style="position: relative; display: flex; align-items: stretch; min-height: 58px; box-sizing: border-box; border: 2px solid #111318; border-radius: 6px; overflow: hidden; background: {{caseBg0}}; color: {{caseFg0}}">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; flex: none; width: 42px; display: flex; align-items: center; justify-content: center; background: #AEB9F7; color: #111318; border-right: 2px solid #111318; font-size: 14px">01</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; flex: 1; min-width: 0; display: flex; align-items: center; padding: 8px 12px; font-size: 14px; line-height: 1.25">NASA Space Apps</span>
+<span aria-hidden="true" style="flex: none; align-self: stretch; width: 8px; margin: 6px 8px; border-left: 2px solid; border-right: 2px solid; opacity: .45"></span>
+</span>
+</button>
+<button type="button" class="case" onClick="{{medal1}}" onMouseEnter="{{medal1}}" aria-pressed="{{medalOn1}}" style="position: relative; width: 94%; min-height: 58px; padding: 0; border: 0; background: transparent; font: inherit; text-align: left; cursor: pointer; transform: {{caseShift1}}">
+<span aria-hidden="true" class="disc" style="position: absolute; left: 2px; top: 2px; width: 54px; height: 54px; transform: {{discShift1}}; opacity: {{discShow1}}"><span class="spin" style="display: block; width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%; border: 2px solid #111318; background: radial-gradient(circle, #FFFFFF 0px, #FFFFFF 5px, #111318 5px, #111318 7px, #FFB29F 7px, #FFB29F 15px, transparent 15px), conic-gradient(#D5D9E0, #FFFFFF, #AEB9F7, #C6FF4D, #FFFFFF, #FFB29F, #D5D9E0, #FFFFFF, #AEB9F7, #D5D9E0); animation: {{discSpin1}}"></span></span>
+<span class="face" style="position: relative; display: flex; align-items: stretch; min-height: 58px; box-sizing: border-box; border: 2px solid #111318; border-radius: 6px; overflow: hidden; background: {{caseBg1}}; color: {{caseFg1}}">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; flex: none; width: 42px; display: flex; align-items: center; justify-content: center; background: #FFB29F; color: #111318; border-right: 2px solid #111318; font-size: 14px">02</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; flex: 1; min-width: 0; display: flex; align-items: center; padding: 8px 12px; font-size: 14px; line-height: 1.25">National AI Olympiad</span>
+<span aria-hidden="true" style="flex: none; align-self: stretch; width: 8px; margin: 6px 8px; border-left: 2px solid; border-right: 2px solid; opacity: .45"></span>
+</span>
+</button>
+<button type="button" class="case" onClick="{{medal2}}" onMouseEnter="{{medal2}}" aria-pressed="{{medalOn2}}" style="position: relative; width: 98%; min-height: 58px; padding: 0; border: 0; background: transparent; font: inherit; text-align: left; cursor: pointer; transform: {{caseShift2}}">
+<span aria-hidden="true" class="disc" style="position: absolute; left: 2px; top: 2px; width: 54px; height: 54px; transform: {{discShift2}}; opacity: {{discShow2}}"><span class="spin" style="display: block; width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%; border: 2px solid #111318; background: radial-gradient(circle, #FFFFFF 0px, #FFFFFF 5px, #111318 5px, #111318 7px, #C6FF4D 7px, #C6FF4D 15px, transparent 15px), conic-gradient(#D5D9E0, #FFFFFF, #AEB9F7, #C6FF4D, #FFFFFF, #FFB29F, #D5D9E0, #FFFFFF, #AEB9F7, #D5D9E0); animation: {{discSpin2}}"></span></span>
+<span class="face" style="position: relative; display: flex; align-items: stretch; min-height: 58px; box-sizing: border-box; border: 2px solid #111318; border-radius: 6px; overflow: hidden; background: {{caseBg2}}; color: {{caseFg2}}">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; flex: none; width: 42px; display: flex; align-items: center; justify-content: center; background: #C6FF4D; color: #111318; border-right: 2px solid #111318; font-size: 14px">03</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; flex: 1; min-width: 0; display: flex; align-items: center; padding: 8px 12px; font-size: 14px; line-height: 1.25">Cambridge Code League</span>
+<span aria-hidden="true" style="flex: none; align-self: stretch; width: 8px; margin: 6px 8px; border-left: 2px solid; border-right: 2px solid; opacity: .45"></span>
+</span>
+</button>
+<button type="button" class="case" onClick="{{medal3}}" onMouseEnter="{{medal3}}" aria-pressed="{{medalOn3}}" style="position: relative; width: 92%; min-height: 58px; padding: 0; border: 0; background: transparent; font: inherit; text-align: left; cursor: pointer; transform: {{caseShift3}}">
+<span aria-hidden="true" class="disc" style="position: absolute; left: 2px; top: 2px; width: 54px; height: 54px; transform: {{discShift3}}; opacity: {{discShow3}}"><span class="spin" style="display: block; width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%; border: 2px solid #111318; background: radial-gradient(circle, #FFFFFF 0px, #FFFFFF 5px, #111318 5px, #111318 7px, #FFD84D 7px, #FFD84D 15px, transparent 15px), conic-gradient(#D5D9E0, #FFFFFF, #AEB9F7, #C6FF4D, #FFFFFF, #FFB29F, #D5D9E0, #FFFFFF, #AEB9F7, #D5D9E0); animation: {{discSpin3}}"></span></span>
+<span class="face" style="position: relative; display: flex; align-items: stretch; min-height: 58px; box-sizing: border-box; border: 2px solid #111318; border-radius: 6px; overflow: hidden; background: {{caseBg3}}; color: {{caseFg3}}">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; flex: none; width: 42px; display: flex; align-items: center; justify-content: center; background: #FFD84D; color: #111318; border-right: 2px solid #111318; font-size: 14px">04</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; flex: 1; min-width: 0; display: flex; align-items: center; padding: 8px 12px; font-size: 14px; line-height: 1.25">Coding Kickstart 2.0</span>
+<span aria-hidden="true" style="flex: none; align-self: stretch; width: 8px; margin: 6px 8px; border-left: 2px solid; border-right: 2px solid; opacity: .45"></span>
+</span>
+</button>
+<button type="button" class="case" onClick="{{medal4}}" onMouseEnter="{{medal4}}" aria-pressed="{{medalOn4}}" style="position: relative; width: 96%; min-height: 58px; padding: 0; border: 0; background: transparent; font: inherit; text-align: left; cursor: pointer; transform: {{caseShift4}}">
+<span aria-hidden="true" class="disc" style="position: absolute; left: 2px; top: 2px; width: 54px; height: 54px; transform: {{discShift4}}; opacity: {{discShow4}}"><span class="spin" style="display: block; width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%; border: 2px solid #111318; background: radial-gradient(circle, #FFFFFF 0px, #FFFFFF 5px, #111318 5px, #111318 7px, #D5D9E0 7px, #D5D9E0 15px, transparent 15px), conic-gradient(#D5D9E0, #FFFFFF, #AEB9F7, #C6FF4D, #FFFFFF, #FFB29F, #D5D9E0, #FFFFFF, #AEB9F7, #D5D9E0); animation: {{discSpin4}}"></span></span>
+<span class="face" style="position: relative; display: flex; align-items: stretch; min-height: 58px; box-sizing: border-box; border: 2px solid #111318; border-radius: 6px; overflow: hidden; background: {{caseBg4}}; color: {{caseFg4}}">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; flex: none; width: 42px; display: flex; align-items: center; justify-content: center; background: #D5D9E0; color: #111318; border-right: 2px solid #111318; font-size: 14px">05</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; flex: 1; min-width: 0; display: flex; align-items: center; padding: 8px 12px; font-size: 14px; line-height: 1.25">DIY Stars</span>
+<span aria-hidden="true" style="flex: none; align-self: stretch; width: 8px; margin: 6px 8px; border-left: 2px solid; border-right: 2px solid; opacity: .45"></span>
+</span>
+</button>
+<div aria-hidden="true" style="align-self: stretch; margin-left: -52px; height: 3px; background: #111318"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" style="display: flex; flex-direction: column; gap: 28px">
+<h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; margin: 0; font-size: 52px; line-height: 1.1; letter-spacing: -0.02em">Send me a postcard</h2>
+<div style="padding: 14px; border-radius: 20px; background: repeating-linear-gradient(135deg, #2B47E5 0px, #2B47E5 22px, #FFFFFF 22px, #FFFFFF 34px, #FF5A36 34px, #FF5A36 56px, #FFFFFF 56px, #FFFFFF 68px)">
+<div style="background: #FFFFFF; border-radius: 10px; padding: clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<label for="postcard-message" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.25">Hi Sandesh,</label>
+<textarea id="postcard-message" value="{{message}}" onChange="{{write}}" rows="7" placeholder="Tell me what you want to build, or ask about my research." style="width: 100%; box-sizing: border-box; resize: vertical; border: 0; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 20px; line-height: 40px; color: #111318; background-color: #FFFFFF; background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 39px, #C9CDD5 39px, #C9CDD5 40px); background-attachment: local"></textarea>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div aria-hidden="true" style="width: 108px; height: 108px; flex: none; border: 2px solid #474D59; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; font-weight: 700; line-height: 1.4; color: #474D59; transform: rotate(-12deg)">KATHMANDU<br>2026</div>
+<svg viewBox="0 0 120 140" aria-hidden="true" style="width: 112px; height: 130px; flex: none; transform: rotate(4deg)">
+<rect x="4" y="4" width="112" height="132" fill="#C6FF4D" stroke="#111318" stroke-width="3" stroke-dasharray="7 5"></rect>
+<path d="M60 34v-12" stroke="#111318" stroke-width="4"></path><circle cx="60" cy="20" r="5" fill="#111318"></circle>
+<rect x="32" y="36" width="56" height="42" rx="13" fill="#111318"></rect><circle cx="48" cy="56" r="7" fill="#FFFFFF"></circle><circle cx="72" cy="56" r="7" fill="#FFFFFF"></circle>
+<rect x="24" y="86" width="72" height="20" rx="10" fill="#111318"></rect><circle cx="36" cy="96" r="5" fill="#FFFFFF"></circle><circle cx="60" cy="96" r="5" fill="#FFFFFF"></circle><circle cx="84" cy="96" r="5" fill="#FFFFFF"></circle>
+<text x="60" y="126" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#111318">NEPAL</text>
+</svg>
+</div>
+<div>
+<div style="display: flex; gap: 14px; align-items: baseline; padding: 12px 0; border-bottom: 1.5px solid #111318"><span style="width: 78px; flex: none; font-size: 13px; color: #474D59">TO</span><span style="font-weight: 600; min-width: 0; overflow-wrap: anywhere">Sandesh Singh</span></div>
+<div style="display: flex; gap: 14px; align-items: baseline; padding: 12px 0; border-bottom: 1.5px solid #111318"><span style="width: 78px; flex: none; font-size: 13px; color: #474D59">EMAIL</span><span style="font-weight: 600; min-width: 0; overflow-wrap: anywhere">{{emailShown}}</span></div>
+<div style="display: flex; gap: 14px; align-items: baseline; padding: 12px 0; border-bottom: 1.5px solid #111318"><span style="width: 78px; flex: none; font-size: 13px; color: #474D59">GITHUB</span><span style="font-weight: 600; min-width: 0; overflow-wrap: anywhere"><a href="https://github.com/Sandesh-077" target="_blank" rel="noopener">github.com/Sandesh-077</a></span></div>
+<div style="display: flex; gap: 14px; align-items: baseline; padding: 12px 0; border-bottom: 1.5px solid #111318"><span style="width: 78px; flex: none; font-size: 13px; color: #474D59">LINKEDIN</span><span style="font-weight: 600; min-width: 0; overflow-wrap: anywhere"><a href="https://www.linkedin.com/in/heysandesh/" target="_blank" rel="noopener">linkedin.com/in/heysandesh</a></span></div>
+</div>
+<a href="{{mailLink}}" onClick="{{send}}" style="min-height: 52px; display: flex; align-items: center; justify-content: center; background: #111318; color: #FFFFFF; font-weight: 600; border-radius: 999px">Send postcard</a>
+<span role="status" style="font-size: 15px; font-weight: 600">{{mailNote}}</span>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="padding: 32px 0 40px; font-size: 14px; color: #474D59; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px"><span>© 2026 Sandesh Singh</span><nav aria-label="Social links" style="display: flex; gap: 28px"><a href="https://github.com/Sandesh-077" target="_blank" rel="noopener" style="min-height: 44px; display: flex; align-items: center; font-weight: 600">GitHub</a><a href="https://www.linkedin.com/in/heysandesh/" target="_blank" rel="noopener" style="min-height: 44px; display: flex; align-items: center; font-weight: 600">LinkedIn</a></nav></footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":7200}}'>
+class Component extends DCLogic {
+state = { paper: 1, cite: false, note: '', about: 2, el: 0, medal: 0, message: '', mail: '' };
+renderVals() {
+const at = this.state.paper;
+const show = (n) => this.setState({ paper: n, cite: false, note: '' });
+const vals = {
+citeOpen: this.state.cite,
+copyNote: this.state.note,
+toggleCite: () => this.setState({ cite: !this.state.cite, note: '' }),
+copyCite: () => {
+const text = this.state.paper === 2
+? 'Chaturbedi, S., Singh, S., & Ghimire, B. D. (2026). Calember MEH v1.0.0: MODIS-equivalent hotspots from VIIRS, 2000–2026 [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24548447'
+: 'Sidant Chaturbedi, Basu Dev Ghimire & Sandesh Singh (2026) A Sentinel-1 SAR time-series framework for seasonal road surface vulnerability assessment and landslide precursor detection in monsoon-affected Nepal, Geomatics, Natural Hazards and Risk, 17:1, 2719295, DOI: 10.1080/19475705.2026.2719295';
+const fail = () => this.setState({ note: 'Select the text above and copy it.' });
+if (!navigator.clipboard) return fail();
+navigator.clipboard.writeText(text).then(() => this.setState({ note: 'Copied' }), fail);
+},
+prev: () => show(at === 1 ? 2 : at - 1),
+next: () => show(at === 2 ? 1 : at + 1)
+};
+[1, 2].forEach((n) => {
+vals['is' + n] = n === at;
+vals['bg' + n] = n === at ? '#111318' : '#FFFFFF';
+vals['fg' + n] = n === at ? '#FFFFFF' : '#111318';
+vals['go' + n] = () => show(n);
+});
+[0, 1, 2].forEach((i) => {
+const on = this.state.about === i;
+vals['on' + i] = on;
+vals['grow' + i] = on ? 2.4 : 1;
+vals['open' + i] = () => this.setState({ about: i });
+});
+const email = 'sandesh2082@gmail.com';
+const message = this.state.message;
+vals.message = message;
+vals.write = (e) => this.setState({ message: e.target.value, mail: '' });
+vals.emailShown = email || '[your email]';
+vals.mailNote = this.state.mail;
+vals.mailLink = email ? 'mailto:' + email + '?subject=' + encodeURIComponent('A postcard from your site') + '&body=' + encodeURIComponent('Hi Sandesh,\n\n' + message) : '#contact';
+vals.send = () => {
+if (!email) this.setState({ mail: 'No email address added yet.' });
+};
+const elements = [["Wb", "Web development", "Websites and web apps, such as Calember and PaperOne.", "web"], ["Ts", "TypeScript", "The language behind Calember and PaperOne.", "web"], ["Js", "JavaScript", "Used for the BIMS Expo event page.", "web"], ["Py", "Python", "Certificate: Python (Basic). Used in QRGenie.", "code"], ["Cp", "C++", "Used in the river-cleaning robot.", "code"], ["Jv", "Java", "Used for a Minecraft mod.", "code"], ["Fl", "Flutter", "Building apps with Flutter.", "app"], ["Rb", "Robotics", "Like the river-cleaning robot.", "hard"], ["Ar", "Arduino", "The board that runs the river-cleaning robot.", "hard"], ["Dt", "Data", "Certificate: BCG Introduction to Data for Decision Makers job simulation.", "data"]];
+const kinds = {"web": ["Web", "#C6FF4D", "#111318"], "app": ["Apps", "#FF5A36", "#111318"], "code": ["Code", "#2B47E5", "#FFFFFF"], "hard": ["Hardware", "#FFD84D", "#111318"], "data": ["Data", "#FFFFFF", "#111318"]};
+elements.forEach((e, i) => {
+const on = i === this.state.el;
+const kind = kinds[e[3]];
+vals['elOn' + i] = on;
+vals['elBg' + i] = on ? '#111318' : kind[1];
+vals['elFg' + i] = on ? '#FFFFFF' : kind[2];
+vals['el' + i] = () => this.setState({ el: i });
+});
+const cur = elements[this.state.el];
+vals.curSym = cur[0];
+vals.curName = cur[1];
+vals.curDetail = cur[2];
+[0, 1, 2, 3, 4].forEach((i) => {
+vals['medalOn' + i] = i === this.state.medal;
+vals['medal' + i] = () => this.setState({ medal: i });
+const pick = i === this.state.medal;
+vals['caseBg' + i] = pick ? ["#AEB9F7", "#FFB29F", "#C6FF4D", "#FFD84D", "#D5D9E0"][i] : '#111318';
+vals['caseFg' + i] = pick ? '#111318' : '#FFFFFF';
+vals['caseShift' + i] = pick ? 'translateX(-14px)' : 'translateX(0px)';
+vals['discShift' + i] = pick ? 'translateX(-36px)' : 'translateX(0px)';
+vals['discShow' + i] = pick ? 1 : 0;
+vals['discSpin' + i] = pick ? 'spin 2.6s linear infinite' : 'none';
+});
+return vals;
+}
+}
+</script>
+</body>
+</html>
